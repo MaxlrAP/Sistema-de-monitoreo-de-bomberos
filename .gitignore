@@ -1,0 +1,17 @@
+# Entorno virtual de Python (se recrea con requirements.txt)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Datos locales: base de datos, registros y credenciales iniciales (NO subir)
+datos/
+
+# Respaldos locales
+_backup_*/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

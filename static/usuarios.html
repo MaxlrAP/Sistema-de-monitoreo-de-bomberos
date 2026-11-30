@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141211">
+<title>Usuarios · Monitor de Bomberos</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg class="oculto" aria-hidden="true" width="0" height="0"><defs><filter id="lgRefraccion" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="2" seed="4" result="ruido"></feTurbulence><feGaussianBlur in="ruido" stdDeviation="4" result="suave"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="suave" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs></svg>
+<div class="pagina">
+  <div class="panel">
+    <div class="ambiente" aria-hidden="true"><div class="ambiente-escena"></div><div class="ambiente-velo"></div><div class="ambiente-brasa"></div><div class="ambiente-violeta"></div></div>
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+    <div class="contenido">
+
+      <header class="cabeza-pagina">
+        <div><h1>Usuarios</h1><p class="mono suave" id="sub" style="margin-top:6px;font-size:12px">SOLO VISIBLE PARA ADMINISTRADORES</p></div>
+        <div class="chip-usuario" id="usuario-chip" hidden></div>
+      </header>
+      <main class="principal">
+        <div class="columna-izq">
+          <section class="tabla-vidrio vidrio" aria-labelledby="t-usuarios">
+            <h2 id="t-usuarios" class="oculto">Usuarios</h2>
+            <div class="tabla-cabeza mono" style="grid-template-columns: minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.6fr) 44px; padding-left:8px">
+              <span>USUARIO</span><span>ROL</span><span>ÚLTIMO INGRESO</span><span>ESTADO</span><span></span>
+            </div>
+            <div class="filas" id="filas"><p class="vacio-grande">Cargando…</p></div>
+          </section>
+          <section class="tabla-vidrio vidrio" aria-labelledby="t-permisos">
+            <h2 id="t-permisos" style="font-size:20px;font-weight:500">Qué puede hacer cada rol</h2>
+            <div id="permisos" style="margin-top:12px"></div>
+          </section>
+        </div>
+        <aside class="columna-der">
+          <section class="detalle vidrio" aria-labelledby="t-nuevo">
+            <p class="mono suave">NUEVO USUARIO</p>
+            <h2 id="t-nuevo" style="margin-top:6px;font-size:24px;font-weight:500">Crear un usuario</h2>
+            <form id="form-nuevo" style="display:flex;flex-direction:column;gap:16px;margin-top:18px">
+              <div><label class="etiqueta mono suave" for="nu-nombre">NOMBRE</label><input class="entrada" id="nu-nombre" maxlength="60" required placeholder="Ej.: Lucía Mendoza"></div>
+              <div><label class="etiqueta mono suave" for="nu-usuario">USUARIO</label><input class="entrada" id="nu-usuario" maxlength="30" required autocapitalize="none" spellcheck="false" placeholder="Ej.: lmendoza"><p class="ayuda">Con lo que inicia sesión: letras minúsculas, números, punto o guion.</p></div>
+              <div><p class="mono suave" style="margin-bottom:8px">ROL</p><div class="segmentos" role="radiogroup" aria-label="Rol del usuario nuevo" id="nu-roles"></div></div>
+              <p class="error" id="error-nuevo" role="alert" hidden></p>
+              <div id="nu-resultado" hidden></div>
+              <button type="submit" class="boton-blanco">Crear usuario</button>
+            </form>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+</div>
+<dialog class="dialogo vidrio" id="dialogo-usuario" aria-labelledby="du-titulo">
+  <form id="form-usuario">
+    <div class="cabeza-dialogo"><div><p class="mono suave" id="du-meta">USUARIO</p><h2 id="du-titulo">Editar usuario</h2></div>
+      <button type="button" class="icono-boton" data-cerrar aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>
+    <div style="margin-top:20px"><label class="etiqueta mono suave" for="du-nombre">NOMBRE</label><input class="entrada" id="du-nombre" maxlength="60" required></div>
+    <p class="mono suave" style="margin:18px 0 8px">ROL</p>
+    <div class="segmentos" role="radiogroup" aria-label="Rol" id="du-roles"></div>
+    <label class="interruptor" style="margin-top:14px"><input type="checkbox" id="du-activo"><span class="riel"></span>Puede ingresar al panel</label>
+    <div id="du-clave" class="celda" style="margin-top:14px" hidden></div>
+    <p class="error" id="du-error" role="alert" hidden></p>
+    <div class="dialogo-botones" style="flex-wrap:wrap">
+      <button type="button" class="boton-peligro" id="du-restablecer" style="margin-right:auto">Restablecer contraseña</button>
+      <button type="button" class="boton-oscuro" data-cerrar>Cancelar</button>
+      <button type="submit" class="boton-blanco">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<script src="comun.js"></script>
+<script src="usuarios.js"></script>
+</body>
+</html>

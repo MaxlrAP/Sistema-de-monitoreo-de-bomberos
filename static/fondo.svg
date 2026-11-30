@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0B1424"></stop>
+<stop offset="0.22" stop-color="#1A2340"></stop>
+<stop offset="0.36" stop-color="#4A3150"></stop>
+<stop offset="0.46" stop-color="#B2523C"></stop>
+<stop offset="0.52" stop-color="#F08A3E"></stop>
+<stop offset="0.56" stop-color="#FBC26E"></stop>
+</linearGradient>
+<radialGradient id="resplandor" cx="0.62" cy="0.52" r="0.45">
+<stop offset="0" stop-color="#FFB45A" stop-opacity="0.85"></stop>
+<stop offset="0.4" stop-color="#F0703A" stop-opacity="0.35"></stop>
+<stop offset="1" stop-color="#F0703A" stop-opacity="0"></stop>
+</radialGradient>
+<radialGradient id="humo" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#6B5A62" stop-opacity="0.9"></stop>
+<stop offset="0.6" stop-color="#4A3E4C" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#2C2638" stop-opacity="0"></stop>
+</radialGradient>
+<radialGradient id="humoClaro" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#C78A6E" stop-opacity="0.7"></stop>
+<stop offset="1" stop-color="#8A5A55" stop-opacity="0"></stop>
+</radialGradient>
+<linearGradient id="llama" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FF7A2E" stop-opacity="0"></stop>
+<stop offset="0.25" stop-color="#FF9B3D"></stop>
+<stop offset="0.6" stop-color="#FFD27A"></stop>
+<stop offset="0.85" stop-color="#FF7A2E"></stop>
+<stop offset="1" stop-color="#FF7A2E" stop-opacity="0"></stop>
+</linearGradient>
+<filter id="desenfoqueHumo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter>
+<filter id="brillo" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="10"></feGaussianBlur></filter>
+<filter id="brasa" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.4"></feGaussianBlur></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#cielo)"></rect>
+<rect width="1600" height="1000" fill="url(#resplandor)"></rect>
+<g filter="url(#desenfoqueHumo)">
+<ellipse cx="980" cy="420" rx="260" ry="120" fill="url(#humoClaro)"></ellipse>
+<ellipse cx="860" cy="300" rx="320" ry="140" fill="url(#humo)"></ellipse>
+<ellipse cx="640" cy="200" rx="380" ry="150" fill="url(#humo)"></ellipse>
+<ellipse cx="360" cy="130" rx="420" ry="140" fill="url(#humo)" opacity="0.8"></ellipse>
+<ellipse cx="1260" cy="380" rx="220" ry="110" fill="url(#humo)" opacity="0.7"></ellipse>
+</g>
+<path d="M0 560 C 160 520 280 540 420 505 C 560 470 660 520 800 500 C 960 478 1060 520 1220 492 C 1380 466 1500 500 1600 485 L1600 1000 L0 1000 Z" fill="#5A2E3A" opacity="0.85"></path>
+<path d="M0 610 C 180 585 300 600 470 575 C 640 550 760 590 930 568 C 1100 546 1230 585 1400 560 C 1500 546 1560 556 1600 552 L1600 1000 L0 1000 Z" fill="#2E1822"></path>
+<path d="M300 578 C 470 560 600 548 760 566 C 900 581 1020 552 1180 548 C 1280 546 1360 552 1440 560" fill="none" stroke="url(#llama)" stroke-width="14" filter="url(#brillo)"></path>
+<path d="M330 577 C 480 560 610 549 760 565 C 900 580 1020 553 1180 549 C 1280 547 1360 553 1430 559" fill="none" stroke="url(#llama)" stroke-width="3"></path>
+<g fill="#FFB052" opacity="0.9">
+<path d="M520 562 q6 -26 12 0 z"></path><path d="M610 551 q5 -22 10 0 z"></path><path d="M700 558 q7 -30 14 0 z"></path><path d="M790 569 q5 -20 10 0 z"></path><path d="M880 573 q6 -28 12 0 z"></path><path d="M980 560 q7 -34 14 0 z"></path><path d="M1070 553 q5 -24 10 0 z"></path><path d="M1160 549 q6 -30 12 0 z"></path><path d="M1250 548 q5 -20 10 0 z"></path>
+</g>
+<path d="M0 700 C 220 660 380 690 560 660 C 760 628 900 676 1100 650 C 1300 624 1460 660 1600 640 L1600 1000 L0 1000 Z" fill="#1A0F16"></path>
+<g fill="#120A10">
+<path d="M80 690 l22 -70 l22 70 z"></path><path d="M130 685 l16 -52 l16 52 z"></path><path d="M240 676 l26 -86 l26 86 z"></path><path d="M300 680 l18 -58 l18 58 z"></path>
+<path d="M1220 640 l24 -80 l24 80 z"></path><path d="M1280 642 l16 -54 l16 54 z"></path><path d="M1380 646 l28 -92 l28 92 z"></path><path d="M1450 650 l18 -60 l18 60 z"></path><path d="M1520 646 l22 -72 l22 72 z"></path>
+</g>
+<path d="M0 820 C 260 780 520 810 800 790 C 1080 770 1340 800 1600 780 L1600 1000 L0 1000 Z" fill="#0D070B"></path>
+<g filter="url(#brasa)" fill="#FFB25E">
+<circle cx="700" cy="470" r="2.4"></circle><circle cx="760" cy="420" r="1.8"></circle><circle cx="820" cy="380" r="2.2"></circle><circle cx="910" cy="440" r="1.6"></circle><circle cx="980" cy="350" r="2.6"></circle><circle cx="1040" cy="300" r="1.8"></circle><circle cx="1120" cy="410" r="2"></circle><circle cx="640" cy="360" r="1.6"></circle><circle cx="1180" cy="330" r="1.4"></circle><circle cx="870" cy="250" r="1.6"></circle><circle cx="560" cy="430" r="1.8"></circle><circle cx="1010" cy="470" r="2.2"></circle>
+</g>
+</svg>

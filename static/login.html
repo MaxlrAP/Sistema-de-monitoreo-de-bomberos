@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141211">
+<title>Iniciar sesión · Monitor de Bomberos</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg class="oculto" aria-hidden="true" width="0" height="0"><defs><filter id="lgRefraccion" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="2" seed="4" result="ruido"></feTurbulence><feGaussianBlur in="ruido" stdDeviation="4" result="suave"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="suave" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs></svg>
+<div class="pagina">
+  <main class="login-panel">
+    <div class="ambiente" aria-hidden="true"><div class="ambiente-escena"></div><div class="ambiente-velo"></div><div class="ambiente-brasa"></div><div class="ambiente-violeta"></div></div>
+
+    <div class="login-lado">
+      <p class="mono" style="font-size:12px;color:rgba(255,255,255,0.86)">ESTACIÓN BASE · RED LOCAL</p>
+      <p class="lema">Cada latido de tu brigada, en una sola pantalla.</p>
+    </div>
+
+    <section class="login-tarjeta vidrio" aria-labelledby="titulo">
+      <div class="login-logo" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c1.3 3.8 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.1 1-3.7 2.2-5 .3 1.9 1.4 3.1 2.8 3.1 0-3.3-.8-6 .5-8.7z"/></svg></div>
+      <h1 id="titulo">Monitor de Bomberos</h1>
+      <p class="suave" style="margin-top:8px;font-size:15px;line-height:1.5">Ingresa con el usuario que te dio el administrador de la estación.</p>
+      <form id="form">
+        <div>
+          <label class="etiqueta mono suave" for="usuario">USUARIO</label>
+          <div class="con-icono">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8z M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg>
+            <input class="entrada" id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          </div>
+        </div>
+        <div>
+          <label class="etiqueta mono suave" for="clave">CONTRASEÑA</label>
+          <div class="con-icono">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+            <input class="entrada" id="clave" name="clave" type="password" autocomplete="current-password" required style="padding-right:56px">
+            <button type="button" class="ver-clave" id="ver-clave" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z"/></svg></button>
+          </div>
+        </div>
+        <label class="interruptor"><input type="checkbox" id="mantener" checked><span class="riel"></span>Mantener la sesión abierta 12 horas</label>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button type="submit" class="boton-blanco" id="entrar" style="width:100%;min-height:54px">Ingresar</button>
+      </form>
+      <p class="suave" style="margin-top:20px;font-size:13px;line-height:1.5;text-align:center">¿Olvidaste tu contraseña? Pide al administrador que la restablezca.</p>
+    </section>
+  </main>
+</div>
+<script src="comun.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  $("#usuario").focus();
+  $("#ver-clave").addEventListener("click", (e) => {
+    const b = e.currentTarget, ver = $("#clave").type === "password";
+    $("#clave").type = ver ? "text" : "password";
+    b.setAttribute("aria-pressed", String(ver));
+    b.setAttribute("aria-label", ver ? "Ocultar contraseña" : "Mostrar contraseña");
+  });
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const boton = $("#entrar");
+    boton.disabled = true;
+    $("#error").hidden = true;
+    try {
+      const u = await Comun.api("POST", "/api/login", { usuario: $("#usuario").value, clave: $("#clave").value, mantener: $("#mantener").checked });
+      location.href = u.debe_cambiar ? "/cambiar-clave.html" : "/";
+    } catch (err) {
+      $("#error").textContent = err.message;
+      $("#error").hidden = false;
+      $("#clave").select();
+      boton.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

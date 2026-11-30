@@ -1,0 +1,15 @@
+[Unit]
+Description=Monitor de Bomberos (servidor del panel y lector del gateway ESP32)
+After=network.target
+
+[Service]
+Type=simple
+User=__USUARIO__
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python __DIR__/servidor/app.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

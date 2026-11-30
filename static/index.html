@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141211">
+<title>Monitor de Bomberos</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg class="oculto" aria-hidden="true" width="0" height="0">
+  <defs>
+    <filter id="lgRefraccion" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="2" seed="4" result="ruido"></feTurbulence>
+      <feGaussianBlur in="ruido" stdDeviation="4" result="suave"></feGaussianBlur>
+      <feDisplacementMap in="SourceGraphic" in2="suave" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<div class="pagina">
+  <div class="panel">
+    <div class="ambiente" aria-hidden="true">
+      <div class="ambiente-escena"></div>
+      <div class="ambiente-velo"></div>
+      <div class="ambiente-brasa"></div>
+      <div class="ambiente-violeta"></div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Navegación principal"></nav>
+
+    <div class="contenido">
+      <header class="cabecera">
+        <div class="cabecera-titulo">
+          <svg class="logo-movil" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c1.3 3.8 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.1 1-3.7 2.2-5 .3 1.9 1.4 3.1 2.8 3.1 0-3.3-.8-6 .5-8.7z"/></svg>
+          <div>
+            <h1>Monitor de Bomberos</h1>
+            <p class="mono suave" id="fecha">ESTACIÓN BASE</p>
+          </div>
+        </div>
+        <div class="operacion-pill" id="operacion" hidden></div>
+        <div class="cabecera-acciones">
+          <div class="pildora oscura" id="conexion" role="status">
+            <span class="punto" id="conexion-punto"></span>
+            <span id="conexion-texto">Conectando…</span>
+            <span class="mono suave" id="conexion-puerto"></span>
+          </div>
+          <div class="chip-usuario" id="usuario-chip" hidden></div>
+        </div>
+      </header>
+
+      <section class="alerta vidrio" id="alerta" role="alert" hidden>
+        <div class="alerta-anillo" aria-hidden="true"></div>
+        <div class="alerta-texto">
+          <p class="mono"><span class="punto pulso" style="background:#FF6B4A"></span><span id="alerta-meta">ALERTA ACTIVA</span></p>
+          <p class="alerta-titulo" id="alerta-titulo">Caída detectada</p>
+          <p class="alerta-detalle" id="alerta-detalle"></p>
+        </div>
+        <svg class="alerta-ecg" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" id="alerta-ecg-svg" aria-label="ECG simulado">
+          <polyline id="alerta-ecg" points=""/>
+        </svg>
+        <div class="alerta-accion">
+          <p class="cifra-grande"><span id="alerta-bpm">--</span><small> BPM</small></p>
+          <button type="button" class="boton-blanco" id="alerta-boton">Reconocer alerta</button>
+        </div>
+      </section>
+      <section class="aviso" id="aviso" role="status" hidden>
+        <p id="aviso-texto"></p>
+        <button type="button" class="enlace" id="aviso-boton">Deshacer</button>
+      </section>
+
+      <main class="principal">
+        <div class="columna-izq">
+          <div class="resumen vidrio" id="resumen"></div>
+          <div class="tarjetas" id="tarjetas"></div>
+        </div>
+
+        <aside class="columna-der">
+          <section class="detalle vidrio" aria-labelledby="detalle-nombre">
+            <p class="mono suave" id="detalle-meta">ECG SIMULADO</p>
+            <div class="detalle-cabeza">
+              <div>
+                <h2 id="detalle-nombre">—</h2>
+                <p class="cifra-enorme"><span id="detalle-bpm">--</span><small> BPM</small></p>
+              </div>
+              <div class="detalle-lado">
+                <span class="pildora oscura chica" id="detalle-temp">-- °C</span>
+                <span class="mono suave" id="detalle-latidos"></span>
+              </div>
+            </div>
+            <div class="detalle-ecg">
+              <svg viewBox="0 0 600 200" preserveAspectRatio="none" role="img" id="detalle-ecg-svg" aria-label="ECG simulado">
+                <line x1="0" y1="50" x2="600" y2="50"/><line x1="0" y1="100" x2="600" y2="100"/><line x1="0" y1="150" x2="600" y2="150"/>
+                <polyline id="detalle-ecg" points=""/>
+              </svg>
+            </div>
+            <div class="detalle-datos">
+              <div><p class="mono suave">BATERÍA</p><p id="detalle-bat">--</p></div>
+              <div><p class="mono suave">SEÑAL</p><p id="detalle-rssi">--</p></div>
+              <div><p class="mono suave">ÚLTIMO DATO</p><p id="detalle-hace">--</p></div>
+            </div>
+            <div class="selector" role="group" aria-label="Ventana de tiempo del ECG" id="ventanas">
+              <button type="button" data-ventana="3">3 S</button>
+              <button type="button" data-ventana="6" class="activo" aria-pressed="true">6 S</button>
+              <button type="button" data-ventana="10">10 S</button>
+            </div>
+          </section>
+
+          <section class="eventos vidrio" id="eventos" tabindex="-1" aria-labelledby="eventos-titulo">
+            <h2 id="eventos-titulo">Registro de eventos</h2>
+            <ul id="lista-eventos"><li class="vacio">Sin eventos todavía.</li></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+</div>
+
+<dialog class="dialogo ancho vidrio" id="dialogo-iniciar" aria-labelledby="iniciar-titulo">
+  <form id="form-iniciar">
+    <div class="cabeza-dialogo">
+      <div><p class="mono suave">NUEVA OPERACIÓN</p><h2 id="iniciar-titulo">Iniciar operación</h2></div>
+      <button type="button" class="icono-boton" data-cerrar aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button>
+    </div>
+    <p class="suave" style="margin-top:10px;font-size:14px;line-height:1.5">Desde que la inicies, todos los datos de los chalecos que participan se guardan hasta que la finalices.</p>
+    <div class="rejilla-2" style="margin-top:22px">
+      <div><label class="etiqueta mono suave" for="op-nombre">NOMBRE DE LA OPERACIÓN</label><input class="entrada" id="op-nombre" maxlength="120" required placeholder="Ej.: Incendio en vivienda multifamiliar"></div>
+      <div><label class="etiqueta mono suave" for="op-lugar">LUGAR</label><input class="entrada" id="op-lugar" maxlength="160" placeholder="Ej.: Av. Arequipa 1520, Lince"></div>
+    </div>
+    <p class="mono suave" style="margin:20px 0 8px">TIPO</p>
+    <div class="pastillas" role="group" aria-label="Tipo de operación" id="op-tipos"></div>
+    <div class="seccion-titulo"><p class="mono suave">EQUIPO DE HOY: QUIÉN LLEVA CADA CHALECO</p><p style="font-size:13px;font-weight:600" id="op-conteo"></p></div>
+    <p class="suave" style="margin:0 0 10px;font-size:13px;line-height:1.5">Escribe o elige el nombre de cada bombero. Si es nuevo, escríbelo completo y quedará registrado. Los chalecos que no participan no muestran alertas ni guardan datos.</p>
+    <div class="chalecos-cabeza mono"><span>CHALECO</span><span>LO LLEVA</span><span style="text-align:right">PARTICIPA</span></div>
+    <div id="op-chalecos" style="display:flex;flex-direction:column;gap:6px"></div>
+    <datalist id="lista-bomberos"></datalist>
+    <p class="error" id="error-iniciar" role="alert" hidden></p>
+    <div class="dialogo-botones">
+      <button type="button" class="boton-oscuro" data-cerrar>Cancelar</button>
+      <button type="submit" class="boton-blanco" id="boton-iniciar">Iniciar operación</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialogo ancho vidrio" id="dialogo-finalizar" aria-labelledby="finalizar-titulo">
+  <form id="form-finalizar">
+    <p class="mono suave" id="fin-meta"></p>
+    <h2 id="finalizar-titulo" style="margin-top:6px;font-size:30px;letter-spacing:-0.02em">¿Finalizar la operación?</h2>
+    <p class="suave" style="margin-top:10px;font-size:14px;line-height:1.5">Se guardará todo lo registrado y quedará disponible en el historial. Desde ese momento, los datos en vivo dejan de guardarse.</p>
+    <div class="resumen-celdas" id="fin-resumen"></div>
+    <div style="margin-top:16px"><label class="etiqueta mono suave" for="fin-notas">NOTAS DEL JEFE (OPCIONAL)</label><textarea class="entrada" id="fin-notas" maxlength="2000" placeholder="Ej.: Fuego controlado a las 16:48. A. Torres evaluado por SAMU."></textarea></div>
+    <p class="error" id="error-finalizar" role="alert" hidden></p>
+    <div class="dialogo-botones">
+      <button type="button" class="boton-oscuro" data-cerrar>Seguir monitoreando</button>
+      <button type="submit" class="boton-blanco" id="boton-finalizar">Finalizar y guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="comun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "puerto_serie": "auto",
+  "baudios": 115200,
+  "host": "0.0.0.0",
+  "puerto_http": 8000,
+  "nodos_esperados": [1, 2, 3, 4, 5, 6],
+  "umbrales": {
+    "bpm_alto": 150,
+    "bpm_bajo": 50,
+    "temp_alta": 38.5,
+    "segundos_sin_senal": 5
+  },
+  "registro_csv": true
+}
